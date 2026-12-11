@@ -372,6 +372,7 @@ def import_profile(path):
             dest = os.path.join(location, entry)
             log(f'Importing "{entry}"...')
             if os.path.exists(source):
+                mkdir(os.path.dirname(dest) or os.curdir)
                 if os.path.isdir(source):
                     copy(source, dest)
                 else:
